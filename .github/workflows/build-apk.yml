@@ -37,6 +37,6 @@ jobs:
       - name: Publish APK to release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Alsaadi App v1.0.0
+          tag_name: v1.1.0
+          name: Alsaadi App v1.1.0
           files: abdalrahman-flutter/build/app/outputs/flutter-apk/app-release.apk
