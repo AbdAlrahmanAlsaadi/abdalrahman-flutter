@@ -1,0 +1,42 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Flutter source
+        run: |
+          unzip -q abdalrahman-flutter-source.zip
+          ls abdalrahman-flutter
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Build APK
+        working-directory: abdalrahman-flutter
+        run: |
+          flutter pub get
+          flutter build apk --release
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: abdalrahman-app-apk
+          path: abdalrahman-flutter/build/app/outputs/flutter-apk/app-release.apk
+      - name: Publish APK to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Alsaadi App v1.0.0
+          files: abdalrahman-flutter/build/app/outputs/flutter-apk/app-release.apk
